@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forma Fitness Club — Hinjawadi, Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#0a0a0a;--white:#f5f2ed;--orange:#e8521a;--orange-dark:#b83e10;
+  --gray:#161616;--gray2:#202020;--muted:#666;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;transition:background 0.4s,padding 0.3s;}
+nav.scrolled{background:rgba(10,10,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.12em;color:var(--orange);text-decoration:none;}
+.logo span{color:rgba(245,242,237,0.3);}
+.nav-desktop{display:flex;align-items:center;gap:2.5rem;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(245,242,237,0.6);text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:transparent;color:var(--orange);border:1px solid var(--orange);padding:0.5rem 1.2rem;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s,color 0.2s;}
+.nav-cta:hover{background:var(--orange);color:white;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(10,10,10,0.98);z-index:499;flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:0.08em;color:var(--white);text-decoration:none;transition:color 0.2s;}
+.mobile-menu a:hover{color:var(--orange);}
+.m-cta{background:var(--orange);color:white;border:none;padding:1rem 3rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;margin-top:0.5rem;}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:6rem 1.5rem 3.5rem;position:relative;overflow:hidden;}
+.hero-bg-text{font-family:'Bebas Neue',sans-serif;font-size:65vw;color:rgba(232,82,26,0.04);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;}
+.hero-eyebrow{display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;}
+.hero-eyebrow-line{width:28px;height:1px;background:var(--orange);}
+.hero-eyebrow span{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);font-weight:500;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,22vw,11rem);line-height:0.88;letter-spacing:0.02em;color:var(--white);position:relative;z-index:2;}
+.hero h1 em{color:var(--orange);font-style:normal;}
+.hero-desc{margin-top:1.2rem;font-size:0.88rem;color:rgba(245,242,237,0.45);line-height:1.8;font-weight:300;position:relative;z-index:2;}
+.hero-rating-badge{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;padding:1rem 1.2rem;background:var(--gray);border:1px solid rgba(255,255,255,0.06);border-left:3px solid var(--orange);position:relative;z-index:2;}
+.rb-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--orange);line-height:1;}
+.rb-right .rb-stars{color:var(--orange);font-size:0.9rem;}
+.rb-right p{font-size:0.72rem;color:var(--muted);margin-top:0.15rem;}
+.hero-btns{display:flex;gap:0.8rem;margin-top:1.8rem;flex-wrap:wrap;position:relative;z-index:2;}
+.btn-primary{background:var(--orange);color:white;border:none;padding:0.9rem 1.8rem;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);}
+.btn-primary:hover{background:var(--orange-dark);}
+.btn-ghost{background:transparent;color:rgba(245,242,237,0.6);border:1px solid rgba(255,255,255,0.15);padding:0.9rem 1.8rem;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:border-color 0.2s,color 0.2s;}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--orange);overflow:hidden;padding:0.85rem 0;}
+.marquee{display:flex;gap:3rem;animation:marquee 20s linear infinite;white-space:nowrap;}
+.marquee span{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.15em;color:rgba(10,10,10,0.5);}
+.marquee .dot{color:rgba(10,10,10,0.25);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid rgba(255,255,255,0.05);}
+.stat-block{padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);position:relative;overflow:hidden;}
+.stat-block:nth-child(2n){border-right:none;}
+.stat-block::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--orange);transition:width 0.4s;}
+.stat-block:hover::after{width:100%;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);letter-spacing:0.04em;line-height:1;}
+.stat-num em{color:var(--orange);font-style:normal;}
+.stat-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem;}
+
+/* SECTION BASE */
+.section{padding:4.5rem 1.5rem;}
+.section-label{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;}
+.section-label-line{width:28px;height:1px;background:var(--orange);}
+.section-label span{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--orange);font-weight:500;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,12vw,5.5rem);line-height:0.92;letter-spacing:0.03em;margin-bottom:1rem;}
+
+/* ABOUT */
+.about-layout{display:grid;grid-template-columns:1fr;gap:2.5rem;}
+.about-body{font-size:0.88rem;color:rgba(245,242,237,0.5);line-height:1.9;font-weight:300;}
+.about-body p{margin-bottom:1rem;}
+.quote-cards{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.05);}
+.quote-card{background:var(--gray);padding:1.4rem 1.4rem 1.4rem 1.8rem;position:relative;transition:background 0.2s;}
+.quote-card:hover{background:var(--gray2);}
+.quote-card::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:rgba(232,82,26,0.3);transition:background 0.2s;}
+.quote-card:hover::before{background:var(--orange);}
+.quote-card blockquote{font-size:0.86rem;font-style:italic;color:rgba(245,242,237,0.65);line-height:1.7;margin-bottom:0.5rem;}
+.quote-card cite{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);font-style:normal;}
+
+/* FACILITIES */
+.facilities-bg{background:var(--gray);}
+.facilities-grid{display:grid;grid-template-columns:1fr;gap:1px;background:rgba(255,255,255,0.04);margin-top:2.5rem;}
+.facility{background:var(--gray);padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:background 0.25s;}
+.facility:hover{background:var(--black);}
+.facility:hover .facility-num{color:rgba(232,82,26,0.2);}
+.facility-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:rgba(255,255,255,0.04);line-height:1;position:absolute;top:1rem;right:1.2rem;transition:color 0.25s;}
+.facility-icon{font-size:1.5rem;margin-bottom:0.8rem;}
+.facility h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;margin-bottom:0.5rem;}
+.facility p{font-size:0.82rem;color:rgba(245,242,237,0.45);line-height:1.75;font-weight:300;}
+
+/* MEMBERSHIP */
+.plans-grid{display:grid;grid-template-columns:1fr;gap:1px;background:rgba(255,255,255,0.05);margin-top:2.5rem;}
+.plan{background:var(--black);padding:2rem 1.5rem;position:relative;overflow:hidden;transition:background 0.25s;}
+.plan:hover{background:var(--gray);}
+.plan.featured{background:var(--orange);}
+.plan.featured:hover{background:var(--orange-dark);}
+.plan-badge{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(10,10,10,0.7);background:rgba(10,10,10,0.15);padding:0.25rem 0.7rem;display:inline-block;margin-bottom:1rem;}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.06em;margin-bottom:0.3rem;}
+.plan.featured .plan-name{color:var(--black);}
+.plan-price{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;margin-bottom:0.3rem;}
+.plan.featured .plan-price{color:var(--black);}
+.plan-per{font-size:0.75rem;color:rgba(245,242,237,0.4);margin-bottom:1.5rem;}
+.plan.featured .plan-per{color:rgba(10,10,10,0.5);}
+.plan-features{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem;}
+.pf{display:flex;align-items:center;gap:0.8rem;font-size:0.84rem;color:rgba(245,242,237,0.6);font-weight:300;}
+.plan.featured .pf{color:rgba(10,10,10,0.75);}
+.pf-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;}
+.plan.featured .pf-dot{background:rgba(10,10,10,0.4);}
+.plan-btn{width:100%;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2);padding:0.9rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s,border-color 0.2s;}
+.plan-btn:hover{background:rgba(255,255,255,0.07);}
+.plan.featured .plan-btn{background:rgba(10,10,10,0.15);color:var(--black);border-color:rgba(10,10,10,0.2);}
+
+/* REVIEWS */
+.reviews-layout{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-top:2.5rem;}
+.rating-summary-box{background:var(--gray);padding:1.8rem;border:1px solid rgba(255,255,255,0.05);}
+.rs-inner{display:flex;align-items:flex-start;gap:1.5rem;}
+.rating-big2{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:var(--orange);line-height:1;}
+.stars-row{color:var(--orange);font-size:1rem;margin:0.3rem 0;}
+.review-count{font-size:0.72rem;color:var(--muted);}
+.rs-bars{flex:1;margin-top:0.3rem;}
+.bars{display:flex;flex-direction:column;gap:0.4rem;}
+.bar-row{display:flex;align-items:center;gap:0.6rem;}
+.bar-n{font-size:0.7rem;color:var(--muted);width:8px;}
+.bar-track{flex:1;height:3px;background:rgba(255,255,255,0.08);}
+.bar-fill{height:100%;background:var(--orange);}
+.bar-ct{font-size:0.65rem;color:var(--muted);width:24px;text-align:right;}
+.review-cards{display:grid;grid-template-columns:1fr;gap:1rem;}
+.review-card{background:var(--gray);border:1px solid rgba(255,255,255,0.05);padding:1.4rem;position:relative;overflow:hidden;transition:border-color 0.2s;}
+.review-card:hover{border-color:rgba(232,82,26,0.3);}
+.rc-stars{color:var(--orange);font-size:0.82rem;margin-bottom:0.7rem;}
+.rc-text{font-size:0.84rem;color:rgba(245,242,237,0.6);line-height:1.75;font-style:italic;margin-bottom:0.9rem;font-weight:300;}
+.rc-author{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);}
+.rc-quote{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(232,82,26,0.05);position:absolute;top:-0.5rem;right:0.6rem;line-height:1;}
+
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-top:2.5rem;}
+.hours-table{width:100%;border-collapse:collapse;}
+.hours-table tr{border-bottom:1px solid rgba(255,255,255,0.05);}
+.hours-table td{padding:0.9rem 0;font-size:0.86rem;}
+.hours-table td:first-child{color:rgba(245,242,237,0.4);font-weight:300;}
+.hours-table td:last-child{text-align:right;}
+.open-pill{background:rgba(52,199,89,0.1);color:#34c759;font-size:0.62rem;padding:0.25rem 0.7rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;}
+.contact-block{display:flex;flex-direction:column;gap:1.4rem;}
+.ci{display:flex;gap:1rem;align-items:flex-start;}
+.ci-icon{width:42px;height:42px;flex-shrink:0;background:rgba(232,82,26,0.1);display:flex;align-items:center;justify-content:center;font-size:1rem;border:1px solid rgba(232,82,26,0.15);}
+.ci-label{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;}
+.ci-val{font-size:0.86rem;line-height:1.5;}
+.cta-row{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.cta-row .btn-primary,.cta-row .btn-ghost{flex:1;min-width:130px;text-align:center;}
+
+/* FOOTER */
+footer{background:#050505;border-top:1px solid rgba(255,255,255,0.05);padding:3.5rem 1.5rem 2rem;}
+.footer-brand{margin-bottom:2.5rem;}
+.footer-brand .logo{font-size:2rem;display:block;margin-bottom:0.8rem;}
+.footer-brand p{font-size:0.82rem;color:rgba(245,242,237,0.35);line-height:1.8;font-weight:300;}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem;}
+.footer-col h4{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-col ul li a{font-size:0.82rem;color:rgba(245,242,237,0.4);text-decoration:none;transition:color 0.2s;font-weight:300;}
+.footer-col ul li a:hover{color:var(--orange);}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-bottom p{font-size:0.72rem;color:rgba(245,242,237,0.2);line-height:1.6;}
+.footer-logo-ghost{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.15em;color:rgba(255,255,255,0.05);margin-top:0.5rem;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+
+/* TABLET ≥600px */
+@media(min-width:600px){
+  .hero{padding:7rem 2.5rem 4rem;}
+  .section{padding:5rem 2.5rem;}
+  .stats{grid-template-columns:repeat(4,1fr);}
+  .stat-block{border-bottom:none;padding:2.5rem 2rem;}
+  .stat-block:nth-child(2n){border-right:1px solid rgba(255,255,255,0.05);}
+  .stat-block:last-child{border-right:none;}
+  .facilities-grid{grid-template-columns:repeat(2,1fr);}
+  .review-cards{grid-template-columns:1fr 1fr;}
+  .plans-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* DESKTOP ≥960px */
+@media(min-width:960px){
+  body{cursor:none;}
+  #cursor,#cursor-ring{display:block !important;}
+  nav{padding:1.4rem 5rem;}
+  nav.scrolled{padding:1rem 5rem;}
+  .hamburger{display:none !important;}
+  .nav-desktop{display:flex !important;}
+  .mobile-menu{display:none !important;}
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:0 5rem 5rem;min-height:100vh;flex-direction:unset;}
+  .hero-bg-text{font-size:40vw;}
+  .hero h1{font-size:clamp(5rem,12vw,11rem);}
+  .hero-left-inner{padding-top:10rem;}
+  .hero-right-col{display:block !important;padding-top:10rem;padding-left:5rem;}
+  .hero-rating-badge{display:none;}
+  .hero-scroll{display:flex !important;}
+  .about-layout{grid-template-columns:1fr 1fr;gap:6rem;}
+  .facilities-grid{grid-template-columns:repeat(3,1fr);}
+  .plans-grid{grid-template-columns:repeat(3,1fr);}
+  .reviews-layout{grid-template-columns:280px 1fr;gap:5rem;}
+  .contact-layout{grid-template-columns:1fr 1fr;gap:6rem;}
+  .section{padding:8rem 5rem;}
+  footer{padding:5rem 5rem 2.5rem;}
+  .footer-brand{margin-bottom:0;}
+  .footer-top-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:4rem;}
+  .footer-cols{display:contents;margin-bottom:0;}
+  .footer-bottom{display:flex;flex-direction:row;justify-content:space-between;align-items:center;}
+  .footer-logo-ghost{margin-top:0;}
+}
+
+/* Mobile: hide desktop nav */
+@media(max-width:959px){
+  .hamburger{display:flex;}
+  .nav-desktop{display:none !important;}
+  .hero-right-col{display:none;}
+  .hero-scroll{display:none !important;}
+  #cursor,#cursor-ring{display:none !important;}
+}
+
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor" style="display:none;width:10px;height:10px;background:var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);"></div>
+<div id="cursor-ring" style="display:none;width:36px;height:36px;border:1.5px solid rgba(232,82,26,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.12s,top 0.12s;"></div>
+
+<!-- Mobile overlay menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#facilities" onclick="closeMenu()">Facilities</a>
+  <a href="#membership" onclick="closeMenu()">Membership</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <button class="m-cta" onclick="closeMenu()">Join Now</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">FORMA<span>.</span></a>
+  <div class="nav-desktop">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Join Now</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">FF</div>
+
+  <!-- Left -->
+  <div class="hero-left-inner" style="position:relative;z-index:2;">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Hinjawadi · Pune · Est. 2015</span>
+    </div>
+    <h1>PUSH<br>YOUR<br><em>LIMITS.</em></h1>
+    <p class="hero-desc">Pune's premier fitness destination in the heart of Hinjawadi. World-class equipment, expert trainers, and a community that lifts each other up.</p>
+    <!-- Mobile rating badge -->
+    <div class="hero-rating-badge">
+      <div class="rb-num">4.8</div>
+      <div class="rb-right">
+        <div class="rb-stars">★★★★★</div>
+        <p>435 Google reviews</p>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary">Start Your Journey</button>
+      <button class="btn-ghost">Explore Facilities</button>
+    </div>
+  </div>
+
+  <!-- Right (desktop only) -->
+  <div class="hero-right-col" style="position:relative;z-index:2;">
+    <div style="background:var(--gray);border:1px solid rgba(255,255,255,0.06);padding:2.5rem;margin-bottom:2rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(to right,var(--orange),transparent);"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--orange);line-height:1;">4.8</div>
+      <div style="color:var(--orange);font-size:1.3rem;margin:0.3rem 0;">★★★★★</div>
+      <div style="font-size:0.8rem;color:var(--muted);">435 verified Google reviews</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+      <span style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,242,237,0.5);">Open Today · 6AM–10PM</span>
+      <span style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,242,237,0.5);">480+ Photos</span>
+      <span style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,242,237,0.5);">Expert Trainers</span>
+      <span style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,242,237,0.5);">Hinjawadi Road, Pune</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll" style="position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);flex-direction:column;align-items:center;gap:0.6rem;animation:bounce 2s infinite;">
+    <span style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);">Scroll</span>
+    <div style="width:1px;height:40px;background:linear-gradient(to bottom,var(--orange),transparent);"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>FORMA FITNESS CLUB</span><span class="dot">·</span><span>HINJAWADI PUNE</span><span class="dot">·</span><span>4.8 STARS</span><span class="dot">·</span><span>435 REVIEWS</span><span class="dot">·</span><span>PUSH YOUR LIMITS</span><span class="dot">·</span><span>FORMA FITNESS CLUB</span><span class="dot">·</span><span>HINJAWADI PUNE</span><span class="dot">·</span><span>4.8 STARS</span><span class="dot">·</span><span>435 REVIEWS</span><span class="dot">·</span><span>PUSH YOUR LIMITS</span><span class="dot">·</span><span>FORMA FITNESS CLUB</span><span class="dot">·</span><span>HINJAWADI PUNE</span><span class="dot">·</span><span>4.8 STARS</span><span class="dot">·</span><span>435 REVIEWS</span><span class="dot">·</span><span>PUSH YOUR LIMITS</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-block reveal"><div class="stat-num">4.8<em>★</em></div><div class="stat-label">Google Rating</div></div>
+  <div class="stat-block reveal reveal-delay-1"><div class="stat-num">435<em>+</em></div><div class="stat-label">Reviews</div></div>
+  <div class="stat-block reveal reveal-delay-2"><div class="stat-num">480<em>+</em></div><div class="stat-label">Photos</div></div>
+  <div class="stat-block reveal reveal-delay-3"><div class="stat-num">1–2<em>H</em></div><div class="stat-label">Avg. Session</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="about-layout reveal">
+    <div>
+      <div class="section-label"><div class="section-label-line"></div><span>Who We Are</span></div>
+      <h2 class="section-title">BUILT FOR<br>EVERY<br>ATHLETE.</h2>
+      <div class="about-body">
+        <p>Forma Fitness Club is more than a gym — it's a movement. Nestled in the vibrant tech hub of Hinjawadi, we've created a space where professionals, athletes, and beginners converge to break barriers and celebrate progress.</p>
+        <p>From free weights to functional training, expert-led group classes to personalized nutrition guidance — every element is designed to help you become your strongest self.</p>
+        <p>With over 435 Google reviews averaging 4.8 stars, our community speaks louder than any advertisement ever could.</p>
+      </div>
+    </div>
+    <div class="quote-cards">
+      <div class="quote-card"><blockquote>"This place has a great positive vibe to push harder and grow stronger."</blockquote><cite>Verified Google Review ★★★★★</cite></div>
+      <div class="quote-card"><blockquote>"The gym offers a fantastic environment with top-notch equipment and facilities."</blockquote><cite>Verified Google Review ★★★★★</cite></div>
+      <div class="quote-card"><blockquote>"Great vibes for workouts, and the trainers are super helpful."</blockquote><cite>Verified Google Review ★★★★★</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="section facilities-bg">
+  <div class="section-label reveal"><div class="section-label-line"></div><span>Our Facilities</span></div>
+  <h2 class="section-title reveal">EVERYTHING<br>YOU NEED.</h2>
+  <div class="facilities-grid">
+    <div class="facility reveal"><div class="facility-num">01</div><div class="facility-icon">🏋️</div><h3>Free Weights Zone</h3><p>Fully stocked with barbells, dumbbells, and plates ranging from beginner to elite loads. Built for progressive overload.</p></div>
+    <div class="facility reveal reveal-delay-1"><div class="facility-num">02</div><div class="facility-icon">🔄</div><h3>Cardio Deck</h3><p>Treadmills, ellipticals, stair climbers, and assault bikes. High-end machines for every cardio goal.</p></div>
+    <div class="facility reveal reveal-delay-2"><div class="facility-num">03</div><div class="facility-icon">⚡</div><h3>Functional Training</h3><p>Battle ropes, kettlebells, TRX rigs — a dedicated zone for athletes who train beyond machines.</p></div>
+    <div class="facility reveal"><div class="facility-num">04</div><div class="facility-icon">🥊</div><h3>Group Classes</h3><p>HIIT, Zumba, Yoga, Spinning, and more. Certified trainers who push energy every session.</p></div>
+    <div class="facility reveal reveal-delay-1"><div class="facility-num">05</div><div class="facility-icon">🍎</div><h3>Nutrition Guidance</h3><p>On-site consultants building meal plans aligned with your specific fitness goals.</p></div>
+    <div class="facility reveal reveal-delay-2"><div class="facility-num">06</div><div class="facility-icon">🚿</div><h3>Premium Amenities</h3><p>Spacious locker rooms, clean showers, and a comfortable recovery space post-session.</p></div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="section">
+  <div class="section-label reveal"><div class="section-label-line"></div><span>Membership Plans</span></div>
+  <h2 class="section-title reveal">FIND YOUR<br>PLAN.</h2>
+  <div class="plans-grid">
+    <div class="plan reveal">
+      <div class="plan-name">Basic</div><div class="plan-price">₹999</div><div class="plan-per">per month</div>
+      <div class="plan-features">
+        <div class="pf"><div class="pf-dot"></div>Gym floor access</div>
+        <div class="pf"><div class="pf-dot"></div>Cardio equipment</div>
+        <div class="pf"><div class="pf-dot"></div>Locker access</div>
+        <div class="pf"><div class="pf-dot"></div>2 guest passes/month</div>
+      </div>
+      <button class="plan-btn">Get Started</button>
+    </div>
+    <div class="plan featured reveal reveal-delay-1">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Pro</div><div class="plan-price">₹1,799</div><div class="plan-per">per month</div>
+      <div class="plan-features">
+        <div class="pf"><div class="pf-dot"></div>Full gym access</div>
+        <div class="pf"><div class="pf-dot"></div>Unlimited group classes</div>
+        <div class="pf"><div class="pf-dot"></div>Personal trainer (2x/week)</div>
+        <div class="pf"><div class="pf-dot"></div>Nutrition consultation</div>
+        <div class="pf"><div class="pf-dot"></div>Priority booking</div>
+      </div>
+      <button class="plan-btn">Join Pro</button>
+    </div>
+    <div class="plan reveal reveal-delay-2">
+      <div class="plan-name">Elite</div><div class="plan-price">₹2,999</div><div class="plan-per">per month</div>
+      <div class="plan-features">
+        <div class="pf"><div class="pf-dot"></div>Everything in Pro</div>
+        <div class="pf"><div class="pf-dot"></div>Daily PT sessions</div>
+        <div class="pf"><div class="pf-dot"></div>Custom meal planning</div>
+        <div class="pf"><div class="pf-dot"></div>Recovery &amp; spa access</div>
+        <div class="pf"><div class="pf-dot"></div>Unlimited guest passes</div>
+      </div>
+      <button class="plan-btn">Go Elite</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section facilities-bg">
+  <div class="section-label reveal"><div class="section-label-line"></div><span>Member Reviews</span></div>
+  <h2 class="section-title reveal">4.8 STARS.<br>435 VOICES.</h2>
+  <div class="reviews-layout reveal">
+    <div class="rating-summary-box">
+      <div class="rs-inner">
+        <div>
+          <div class="rating-big2">4.8</div>
+          <div class="stars-row">★★★★★</div>
+          <div class="review-count">435 Google reviews</div>
+        </div>
+        <div class="rs-bars">
+          <div class="bars">
+            <div class="bar-row"><span class="bar-n">5</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-ct">370</span></div>
+            <div class="bar-row"><span class="bar-n">4</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-ct">44</span></div>
+            <div class="bar-row"><span class="bar-n">3</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-ct">13</span></div>
+            <div class="bar-row"><span class="bar-n">2</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-ct">5</span></div>
+            <div class="bar-row"><span class="bar-n">1</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-ct">3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="review-cards">
+      <div class="review-card"><div class="rc-quote">"</div><div class="rc-stars">★★★★★</div><p class="rc-text">"This place has a great positive vibe to push harder and grow stronger. Love every session."</p><div class="rc-author">Rahul M. · Hinjawadi</div></div>
+      <div class="review-card"><div class="rc-quote">"</div><div class="rc-stars">★★★★★</div><p class="rc-text">"Fantastic environment with top-notch equipment. Best gym I've been to in Pune, period."</p><div class="rc-author">Priya S. · Wakad</div></div>
+      <div class="review-card"><div class="rc-quote">"</div><div class="rc-stars">★★★★★</div><p class="rc-text">"Great vibes and the trainers are super helpful. Incredible progress in just 3 months."</p><div class="rc-author">Aditya K. · Baner</div></div>
+      <div class="review-card"><div class="rc-quote">"</div><div class="rc-stars">★★★★★</div><p class="rc-text">"The energy here is unmatched. Everyone keeps you motivated every single day."</p><div class="rc-author">Sneha R. · Pune</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-label reveal"><div class="section-label-line"></div><span>Visit Us</span></div>
+  <h2 class="section-title reveal">HOURS &amp;<br>CONTACT.</h2>
+  <div class="contact-layout reveal">
+    <div>
+      <p style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Weekly Schedule</p>
+      <table class="hours-table">
+        <tr><td>Monday – Friday</td><td>6:00 AM – 10:00 PM</td></tr>
+        <tr><td>Saturday</td><td>6:00 AM – 9:00 PM</td></tr>
+        <tr><td>Sunday</td><td>7:00 AM – 8:00 PM</td></tr>
+        <tr><td>Status</td><td><span class="open-pill">Open Now</span></td></tr>
+      </table>
+      <p style="margin-top:1rem;font-size:0.72rem;color:rgba(245,242,237,0.25);font-weight:300;">People typically spend 1–2 hours per visit.</p>
+    </div>
+    <div class="contact-block">
+      <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-val">Hinjawadi Road, Survey No. 10/4,<br>Pune, Maharashtra 411057</div></div></div>
+      <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val">098223 27410</div></div></div>
+      <div class="ci"><div class="ci-icon">⭐</div><div><div class="ci-label">Google Rating</div><div class="ci-val">4.8 stars · 435 reviews</div></div></div>
+      <div class="cta-row">
+        <button class="btn-primary" onclick="window.open('https://maps.google.com/?q=Forma+Fitness+Club+Hinjawadi+Pune')">Get Directions</button>
+        <button class="btn-ghost" onclick="window.open('tel:09822327410')">Call Us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top-grid">
+    <div class="footer-brand">
+      <span class="logo">FORMA<span>.</span></span>
+      <p>Pune's premier fitness destination in Hinjawadi. Pushing limits, building community, celebrating progress — every day.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:09822327410">098223 27410</a></li>
+          <li><a href="#">Hinjawadi Road, Pune</a></li>
+          <li><a href="#">Maharashtra 411057</a></li>
+          <li><a href="#">Open 6AM – 10PM</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Forma Fitness Club · All rights reserved · Hinjawadi, Pune</p>
+    <div class="footer-logo-ghost">FORMA FITNESS CLUB</div>
+  </div>
+</footer>
+
+<script>
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu() {
+  ham.classList.remove('open');
+  menu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+if(window.innerWidth >= 960) {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  cursor.style.display = 'block'; ring.style.display = 'block';
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 80);
+  });
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
